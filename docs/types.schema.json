@@ -1,0 +1,64 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/js7179/DRGS-Contracts/tree/main/docs/types.schema.json",
+  "$defs":{
+    "biome": {
+      "enum": [ "crystallineCaverns", "magmaCore", "hollowBough", "saltPits", "azureWeald", "glacialStrata", "sandblastedCorridor" ]
+    },
+    "class": {
+      "enum": [ "driller", "engineer", "gunner", "scout", "demolisher", "brawler" ]
+    },
+    "classMod": {
+      "enum": [ "foreman", "interrogator", "strongArmed",
+        "maintenanceWorker", "tinkerer", "demolitionist",
+        "weaponsSpecialist", "juggernaut", "heavyGunner",
+        "classic", "recon", "sharpShooter",
+        "contractor", "gridrunner", "operator",
+        "crusher", "renegade", "enforcer"
+      ]
+    },
+    "weaponTags": {
+      "enum": [ "kinetic", "fire", "electric", "cold", "acid", "plasma",
+        "light", "medium", "heavy", "throwable", "construct",
+        "projectile", "explosive", "drone", "turret", "groundzone",
+        "precise", "spray", "area", "beam", "lasting"
+      ]
+    },
+    "artifacts": {
+      "enum": [
+        "ammoRig", "ancientKnowledge", "armorGrease", "barleyBulbJuice", "bltRationPack", "brnShieldBelt", "chemistKit",
+        "clipboardGrudges", "companyIssuedMagnet", "dTag", "diverManual", "drgCoupon", "energyBars", "frzShieldBelt", "goldScanner",
+        "goldTippedBullets", "huuliBait", "jetBoots", "leafClover", "mocap", "mortini", "multiTool", "nitraScanner", "nitragenicPowder",
+        "payWinConsole", "pickAxtender", "pickledNitra", "piercingProjectiles", "popupTripod", "redSugarCube", "reflexCalibrator",
+        "rogueishCravat", "saltyPretzel", "squintee", "tacticalCookie", "turboEncabulator", "ultraclock", "vitaminerPills", 
+        "weaponBox", "xpScanner"
+      ]
+    },
+    "weapon": {
+      "enum": ["_none","deepcoreGk", "juryRiggedBoomstick", "cryoGrenade", "zhukovNuk", "m1kClassic", "voltaicStunSweeper", "thorBugTaser",
+        "arctekCryoGuard", "drakPlasmaCarbine", "nishankaBoltshark", "bulldogRevolver", "leadStormMinigun", "incendiaryGrenade",
+        "brt7BurstFire", "tacticalLeadburster", "thunderheadAutocannon", "fireflyDrone", "hurricaneGRS", "seismicRepulsor", "armskoreCoilGun",
+        "warthogAuto", "hivoltThunderbird", "stubbySMG", "lmgTurret", "voltaicFence", "lok1SmartRifle", "deepcorePGL", "breachCutter",
+        "shardDiffractor", "plasmaBurster", "shredderGrenade", "crsprFlamethrower", "subata", "heGrenade", "krakatoaTurret", "corrosivePump",
+        "coletteCooker", "impactAxe", "neurotoxinGrenade", "cryoCannon", "k1pViperDrone", "experimentalPlasmaCharger",
+        "twincoilBurster", "dragonstormIncin", "proxMines", "chimeraFragcannon", "voltaicFieldGenerator", "slitherDrones", "e1m1Scattergun", 
+        "toxicSludgeSpreader", "springloadedRipper", "kaisongScissorRay", "carrierDrone", "diffractorSpike", "thunderlash", "nishankaOffloader",
+        "shockwaveEmitter", "wristPulsar", "crsprCleaver", "fistBomb"]
+    },
+    "mutators": {
+      "enum": [ "bigBrain", "eagleEyes", "fullyMagnetized", "generalist", "gorgeousBeard", "longArms", "metaPods", "richDeposits", "rockAndStone",
+        "sideJob", "softMinerals", "specialist", "steelBones", "stimPacks", "strongCalves", "sugarRush", "thickSkin", "thinAtmosphere",
+        "ultracafPills", "weakenedElites", "weakenedEnemies", "aerialEctoplasm", "badBack", "beamMeDown", "bigBang", "biggerBureaucracy",
+        "boostedMetabolism1", "brutalHangover", "bugNest", "cheapChemicals", "cleanShaven", "closeEscape", "clothArmor", "combinedReload",
+        "darkCaves", "deathRoar", "deepVibrations", "deepstrainDreadnought", "denseAtmosphere", "drunkMissionControl", "enhancedPheromones1",
+        "enhancedPheromones2", "enhancedPheromones3", "exploderNest", "faultyRounds", "glassBones", "goldMites", "greenbeardClassic",
+        "hardGreenIcicles", "hardGreenIcicles2", "hardenedCarapace1", "hardenedCarapace2", "hardenedCarapace3", "hellInAShell", "hotLandingZone",
+        "hotLava", "hotLava2", "hyperMiniElites", "increasedDemand", "justPickOne", "lowInventory", "lowSupplies", "mindWebs", "minersLung",
+        "miteInfestation", "nearSighted", "nitraMites", "nLOmegaPheromones", "nothingLastsForever", "oldOneEye", "omegaElites", "omegaExploders",
+        "omegaGrunts", "omegaMacteraSwarm", "omegaMiniElites", "omegaPraetorians", "omegaQronarYounglings", "omegaSlashers", "omegaStabberVines",
+        "priceGouging", "qronarNest", "rockHard", "rottenSugar", "rushOfTheSwarm", "sausageFingers", "serratedClaws1", "serratedClaws2", "serratedClaws3",
+        "shortArms", "slowHealer", "soreKnees", "starvedForChoice", "swarmGuard", "theBadMix", "theFloorIsLava", "theTickler", "thisIsBatCountry",
+        "totallyNotHaz6", "toxicFumes", "weakSignal", "wildGrowth" ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/js7179/DRGS-Contracts/tree/main/docs/mission.schema.json",
+  "type": "object",
+  "properties": {
+    "type": {
+      "enum": ["vc", "lo"]
+    }
+  },
+  "required": ["type"],
+  "allOf": [
+    {
+      "$description": "Ensures that if type is vanguard contract, then it does use the vanguard schema",
+      "if": {
+        "properties": { "type": { "const": "vc" } }, 
+        "required": ["type"]
+      },
+      "then": { 
+        "$ref": "./vanguard.schema.json"
+      }
+    },
+    {
+      "$description": "Ensures that if type is lethal operation, then it does use the lethal schema",
+      "if": {
+        "properties": { "type": { "const": "lo" } },
+        "required": ["type"]
+      },
+      "then": {
+        "$ref": "./lethal.schema.json"
+      }
+    }
+  ]
+}

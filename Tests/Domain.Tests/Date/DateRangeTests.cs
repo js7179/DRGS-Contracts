@@ -1,6 +1,7 @@
-﻿using DRGSContracts.Terminal;
+﻿using DRGSContracts.Domain;
+using DRGSContracts.Domain.Date;
 
-namespace Terminal.Tests;
+namespace Domain.Tests.Date;
 
 public class DateRangeTests
 {

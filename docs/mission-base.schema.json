@@ -1,0 +1,114 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/js7179/DRGS-Contracts/tree/main/docs/mission-base.schema.json",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{2}-\\d{3}-\\d{3}$",
+      "description": "The unique identifier for this mission"
+    },
+    "startTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the mission is made available"
+    },
+    "endTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the mission expires"
+    },
+    "biome": {
+      "$ref": "./types.schema.json#/$defs/biome",
+      "description": "The biome in which the mission is located in"
+    },
+    "mutators": {
+      "type": "array",
+      "items": {
+        "$ref": "./types.schema.json#/$defs/mutators"
+      },
+      "description": "List of mutators on this mission, should be empty if mutator madness is true"
+    },
+    "isMutatorMadness": {
+      "type": "boolean",
+      "description": "If this mission allows players to pick their own mutators before stages"
+    },
+    "weapons": {
+      "type": "object",
+      "properties": {
+        "weaponSlots": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "description": "The number of weapon slots that this mission has"
+        },
+        "startingWeapon": {
+          "$ref": "./types.schema.json#/$defs/weapon",
+          "description": "The weapon the player starts the dive with, special value _none if absent"
+        },
+        "onlyTags": {
+          "type": "array",
+          "items": {
+            "$ref": "./types.schema.json#/$defs/weaponTags"
+          },
+          "uniqueItems": true,
+          "description": "List of weapon tags that only exist in the weapon pool for this mission. If this field is empty, then there are no restrictions."
+        },
+        "bannedTags": {
+          "type": "array",
+          "items": {
+            "$ref": "./types.schema.json#/$defs/weaponTags"
+          },
+          "uniqueItems": true,
+          "description": "List of weapon tags that are excluded from the weapon pool for this mission"
+        },
+        "areUnlocksEarly": {
+          "type": "boolean",
+          "description": "Whether or not weapons are unlocked in the first few levels rather than distributed"
+        }
+      },
+      "required": ["weaponSlots", "startingWeapon", "onlyTags", "bannedTags", "areUnlocksEarly"]
+    },
+    "artifacts": {
+      "type": "object",
+      "properties": {
+        "starting": {
+          "type": "array",
+          "items": {
+            "$ref": "./types.schema.json#/$defs/artifacts"
+          },
+          "uniqueItems": true,
+          "description": "List of artifacts that the player starts the mission with"
+        },
+        "banned": {
+          "type": "array",
+          "items": {
+            "$ref": "./types.schema.json#/$defs/artifacts"
+          },
+          "uniqueItems": true,
+          "description": "List of artifacts that are removed from the pool in the mission"
+        }
+      },
+      "required": ["starting", "banned"]
+    },
+    "scrapedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When was the mission scraped from the game"
+    }
+  },
+  "required": ["id", "startTime", "endTime", "biome", "mutators", "isMutatorMadness", "weapons", "artifacts", "scrapedAt"],
+  "allOf": [
+    {
+      "$comment": "Ensure that mutators is empty when it is mutator madness, or mutators is populated when it is not",
+      "if": {
+        "properties": { "isMutatorMadness": { "const": true } }
+      },
+      "then": {
+        "properties": { "mutators": { "maxItems": 0 } }
+      },
+      "else": {
+        "properties": { "mutators": { "minItems": 1 } }
+      }
+    }
+  ]
+}

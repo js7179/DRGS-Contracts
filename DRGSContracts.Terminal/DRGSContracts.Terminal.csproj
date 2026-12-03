@@ -20,14 +20,14 @@
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="Terminal.Tests" />        
-    </ItemGroup>
-
-    <ItemGroup>
         <None Include="$(TimeHookDllPath)">
             <Link>TimeHook.dll</Link>
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
         </None>
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\DRGSContracts.Domain\DRGSContracts.Domain.csproj" />
     </ItemGroup>
 
     <Target Name="EnsureTimeHookDllExists">

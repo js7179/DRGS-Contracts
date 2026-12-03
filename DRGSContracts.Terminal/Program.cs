@@ -7,6 +7,7 @@ using DRGSContracts.Terminal.DisplayCapture;
 using DRGSContracts.Terminal.GameBridge;
 using ScreenCapture.NET;
 using Sharprompt;
+using DRGSContracts.Domain;
 
 namespace DRGSContracts.Terminal;
 

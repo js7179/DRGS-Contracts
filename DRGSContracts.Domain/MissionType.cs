@@ -1,4 +1,4 @@
-﻿namespace DRGSContracts.Terminal;
+﻿namespace DRGSContracts.Domain;
 
 public enum MissionType
 {

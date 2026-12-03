@@ -1,6 +1,6 @@
 ﻿using System.Collections;
 
-namespace DRGSContracts.Terminal;
+namespace DRGSContracts.Domain.Date;
 
 public readonly struct DateRange : IEnumerable<DateOnly>
 {

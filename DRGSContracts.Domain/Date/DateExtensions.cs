@@ -1,4 +1,4 @@
-﻿namespace DRGSContracts.Terminal;
+﻿namespace DRGSContracts.Domain.Date;
 
 public static class DateExtensions
 {

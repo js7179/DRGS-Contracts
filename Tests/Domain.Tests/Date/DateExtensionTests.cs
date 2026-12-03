@@ -1,6 +1,6 @@
-﻿namespace Terminal.Tests;
+﻿namespace Domain.Tests.Date;
 
-using DRGSContracts.Terminal;
+using DRGSContracts.Domain.Date;
 
 public class DateExtensionTests
 {

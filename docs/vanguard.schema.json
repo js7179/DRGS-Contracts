@@ -1,0 +1,17 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/js7179/DRGS-Contracts/tree/main/docs/vanguard.schema.json",
+  "title": "Vanguard Contract",
+  "description": "Information about a specific Vanguard Contract",
+  "type": "object",
+  "allOf": [{ "$ref": "./mission-base.schema.json" }],
+  "properties": {
+    "type": { "const": "vc" },
+    "classMod": {
+      "$ref": "./types.schema.json#/$defs/classMod",
+      "description": "Which one of the class mods this Vanguard Contract is locked to"
+    }
+  },
+  "required": ["classMod"],
+  "unevaluatedProperties": false
+}

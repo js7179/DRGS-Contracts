@@ -1,0 +1,22 @@
+{
+	"id": "FB-123-456",
+	"type": "vc",
+	"startTime": "2026-01-01T06:00:00Z",
+	"endTime": "2026-01-02T06:00:00Z",
+	"biome": "crystallineCaverns",
+	"classMod": "tinkerer",
+	"mutators": [ "bigBrain", "weakSignal" ],
+	"isMutatorMadness": false,
+	"weapons": {
+		"weaponSlots": 6,
+		"startingWeapon": "coletteCooker",
+		"onlyTags": [ "acid", "fire", "electric", "cold" ],
+		"bannedTags": [ "projectile", "kinetic" ],
+		"areUnlocksEarly": true
+	},
+	"artifacts": {
+		"starting": [ "chemistKit" ],
+		"banned": [ "piercingProjectiles" ]
+	},
+	"scrapedAt": "2026-11-28T03:46:00Z"
+}

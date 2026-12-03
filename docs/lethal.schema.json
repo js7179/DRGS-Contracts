@@ -1,0 +1,17 @@
+﻿{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/js7179/DRGS-Contracts/tree/main/docs/lethal.schema.json",
+  "title": "Lethal Operation",
+  "description": "Information about a specific Lethal Operation",
+  "type": "object",
+  "allOf": [{ "$ref": "./mission-base.schema.json" }],
+  "properties": {
+    "type": { "const": "lo" },
+    "class": {
+      "$ref": "./types.schema.json#/$defs/class",
+      "description": "Which one of the class mods this Lethal Operation is locked to"
+    }
+  },
+  "required": ["class"],
+  "unevaluatedProperties": false
+}
