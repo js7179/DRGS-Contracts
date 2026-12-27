@@ -1,0 +1,11 @@
+﻿<Project>
+    <ItemGroup>
+        <Using Include="System.Byte" Alias="IMQuantumType" />
+    </ItemGroup>
+    
+    <ItemGroup>
+        <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+            <_Parameter1>$(MSBuildProjectName).Tests</_Parameter1>
+        </AssemblyAttribute>
+    </ItemGroup>
+</Project>

@@ -8,7 +8,7 @@ namespace DRGSContracts.Extractor;
 [ExcludeFromCodeCoverage]
 internal static class Program
 {
-    private static int Main(string[] args)
+    /*private static int Main(string[] args)
     {
         RootCommand rootCommand = new("Extracts mission details out of a Deep Rock Galactic: Survivor screengrab");
         
@@ -47,7 +47,7 @@ internal static class Program
         Logger.Init(parseResult.GetValue(debugOption));
         
         return parseResult.Invoke();
-    }
+    }*/
 
     /// <summary>
     /// Temporary helper method that saves an image to disk in the temp folder

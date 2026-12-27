@@ -1,6 +1,6 @@
 ﻿using ImageMagick;
 
-namespace DRGSContracts.Extractor;
+namespace DRGSContracts.Imaging;
 
 public static class BorderWalker
 {
@@ -20,7 +20,7 @@ public static class BorderWalker
     ///     pixel data retrieval was unsuccessful</exception>
     /// <exception cref="IndexOutOfRangeException">Thrown when we've walked all the way through the bottom of the
     /// image and out of bounds</exception>
-    public static int FindBottomEdge(IMagickImage<byte> img, int walkStartX, int walkStartY, IMagickColor<byte> walkBorderColor, Percentage walkTolerance)
+    public static int FindBottomEdge(IMagickImage<IMQuantumType> img, int walkStartX, int walkStartY, IMagickColor<byte> walkBorderColor, Percentage walkTolerance)
     {
         ArgumentNullException.ThrowIfNull(img);
         ArgumentOutOfRangeException.ThrowIfLessThan(walkStartX, 0);
@@ -51,7 +51,7 @@ public static class BorderWalker
         throw new IndexOutOfRangeException($"Could not find the bottom edge of the mission detail (last Y={walkStartY})");
     }
 
-    internal static IMagickColor<byte> GetColorForPixel(IPixelCollection<byte> pixels, int x, int y)
+    internal static IMagickColor<IMQuantumType> GetColorForPixel(IPixelCollection<IMQuantumType> pixels, int x, int y)
     {
         var pixel = pixels.GetPixel(x, y) 
                     ?? throw new InvalidOperationException($"Could not retrieve pixel in border walk at X={x}, Y={y}");

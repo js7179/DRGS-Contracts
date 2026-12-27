@@ -1,8 +1,8 @@
-﻿using DRGSContracts.Extractor;
+﻿using DRGSContracts.Imaging;
 using ImageMagick;
 using ImageMagick.Colors;
 
-namespace Extractor.Tests;
+namespace Imaging.Tests;
 
 public class BorderWalkerTests
 {
@@ -12,20 +12,19 @@ public class BorderWalkerTests
     private static readonly Percentage WalkTolerance = new(5);
 
     [Test]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.01.png", 719)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.02.png", 719)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.03.png", 671)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.04.png", 879)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.05.png", 703)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.06.png", 703)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.07.png", 703)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.08.png", 791)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.09.png", 751)]
-    [Arguments("Extractor.Tests.TestImages.BorderWalk.10.png", 863)]
+    [Arguments("01", 719)]
+    [Arguments("02", 719)]
+    [Arguments("03", 671)]
+    [Arguments("04", 879)]
+    [Arguments("05", 703)]
+    [Arguments("06", 703)]
+    [Arguments("07", 703)]
+    [Arguments("08", 791)]
+    [Arguments("09", 751)]
+    [Arguments("10", 863)]
     public async Task Test_FindBottomEdge_Normal(string resourceName, int expectedY)
     {
-        var assembly = typeof(BorderWalkerTests).Assembly;
-        await using var stream = assembly.GetManifestResourceStream(resourceName);
+        await using var stream = GetResourceStream(resourceName);
 
         await Assert.That(stream).IsNotNull().Because($"Expected embedded resource '{resourceName}' not found.");
         
@@ -38,10 +37,9 @@ public class BorderWalkerTests
     [Test]
     public async Task Test_FindBottomEdge_OutOfBounds()
     {
-        var assembly = typeof(BorderWalkerTests).Assembly;
-        await using var stream = assembly.GetManifestResourceStream("Extractor.Tests.TestImages.BorderWalk.oob.png");
+        await using var stream = GetResourceStream("oob");
         
-        await Assert.That(stream).IsNotNull().Because($"Expected embedded resource 'Extractor.Tests.TestImages.BorderWalk.oob.png' not found.");
+        await Assert.That(stream).IsNotNull().Because($"Expected embedded resource 'oob' not found.");
         
         using var img = new MagickImage(stream); 
         
@@ -51,10 +49,9 @@ public class BorderWalkerTests
     [Test]
     public async Task Test_FindBottomEdge_InvalidStartingColor()
     {
-        var assembly = typeof(BorderWalkerTests).Assembly;
-        await using var stream = assembly.GetManifestResourceStream("Extractor.Tests.TestImages.BorderWalk.invalid_start.png");
+        await using var stream = GetResourceStream("invalid_start");
     
-        await Assert.That(stream).IsNotNull().Because($"Expected embedded resource 'Extractor.Tests.TestImages.BorderWalk.invalid_start.png' not found.");
+        await Assert.That(stream).IsNotNull().Because($"Expected embedded resource 'invalid_start' not found.");
 
         using var img = new MagickImage(stream);
         Assert.Throws<InvalidOperationException>(() => { BorderWalker.FindBottomEdge(img, WalkStartX, WalkStartY, BorderColor, WalkTolerance); });
@@ -101,4 +98,7 @@ public class BorderWalkerTests
         Assert.Throws<InvalidOperationException>(() => BorderWalker.GetColorForPixel(pixelsMock.Object, 0, 0));
         return Task.CompletedTask;
     }
+
+    private static Stream GetResourceStream(string imageName) => Base.GetResourceStream("BorderWalk", imageName);
+
 }

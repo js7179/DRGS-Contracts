@@ -1,7 +1,7 @@
-﻿using DRGSContracts.Extractor;
+﻿using DRGSContracts.Imaging;
 using ImageMagick;
 
-namespace Extractor.Tests.ImageUtilsTests;
+namespace Imaging.Tests;
 
 public class CropToRegionTests
 {
@@ -65,7 +65,5 @@ public class CropToRegionTests
         }
     }
     
-    private static Stream GetResourceStream(string imageName) => 
-        typeof(CropToRegionTests).Assembly.GetManifestResourceStream($"Extractor.Tests.TestImages.CropToRegion.{imageName}.png")
-            ?? throw new InvalidOperationException($"Extractor.Tests.TestImages.CropToRegion.{imageName}.png not found");
+    private static Stream GetResourceStream(string imageName) => Base.GetResourceStream("CropToRegion", imageName);
 }

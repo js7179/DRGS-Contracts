@@ -40,7 +40,13 @@ internal static class Program
         // Main loop of the program
         int gpuIndex = parseResult.GetRequiredValue<int>("--gpu-index"),
             displayIndex = parseResult.GetRequiredValue<int>("--display-index");
-        var outputFolder = parseResult.GetRequiredValue<DirectoryInfo>("--output-folder");
+
+        var cropOptions = CliOptions.ToScrapeOptions(parseResult);
+
+        if (!cropOptions.OutputDirectory.Exists)
+        {
+            cropOptions.OutputDirectory.Create();
+        }
         
         bool shouldExit = false;
 
@@ -50,10 +56,10 @@ internal static class Program
             switch (value)
             {
                 case Action.ScrapeVanguard:
-                    Scraper.Scrape(MissionType.VanguardContract, gpuIndex, displayIndex, outputFolder);
+                    Scraper.Scrape(MissionType.VanguardContract, gpuIndex, displayIndex, cropOptions);
                     break;
                 case Action.ScrapeLethal:
-                    Scraper.Scrape(MissionType.LethalOperation, gpuIndex, displayIndex, outputFolder);
+                    Scraper.Scrape(MissionType.LethalOperation, gpuIndex, displayIndex, cropOptions);
                     break;
                 case Action.ConfigureDisplay:
                     var newIndices = ConfigureDisplay(gpuIndex, displayIndex);

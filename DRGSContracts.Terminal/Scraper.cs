@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.CommandLine;
+using System.ComponentModel.DataAnnotations;
 using System.Drawing.Imaging;
 using System.Globalization;
 using DRGSContracts.Terminal.DisplayCapture;
@@ -7,6 +8,7 @@ using ImageMagick;
 using Sharprompt;
 using DRGSContracts.Domain;
 using DRGSContracts.Domain.Date;
+using DRGSContracts.Imaging;
 
 namespace DRGSContracts.Terminal;
 
@@ -17,15 +19,10 @@ internal static class Scraper
     /// </summary>
     private static readonly TimeOnly ResetTimeWithBuffer = new(6, 5);
 
-    internal static void Scrape(MissionType missionType, int gpuIndex, int displayIndex, DirectoryInfo outputFolder)
+    internal static void Scrape(MissionType missionType, int gpuIndex, int displayIndex, CropOptions cropOptions)
     {
         var range = PromptForRange(missionType);
-        string prefix = missionType switch
-        {
-            MissionType.VanguardContract => "vanguard",
-            MissionType.LethalOperation => "lethal",
-            _ => throw new ArgumentOutOfRangeException(nameof(missionType), missionType, "Unknown mission type"),
-        };
+        string missionTypeExif = missionType.ExifValue;
         using var displayCaptureSession = new DisplayCaptureSession(gpuIndex, displayIndex);
         foreach (var date in range)
         {
@@ -48,23 +45,25 @@ internal static class Scraper
             Console.ReadLine(); // await for user to capture
             
             var frameCapture = displayCaptureSession.CaptureDisplay();
-            var scrapedAt = DateTimeOffset.Now.ToUniversalTime();
+            var scrapedAt = DateTimeOffset.UtcNow;
             
             using var memoryStream = new MemoryStream();
             frameCapture.Save(memoryStream, ImageFormat.Png);
             memoryStream.Position = 0;
             
-            using var outputImage = new MagickImage(memoryStream);
+            using var capturedImage = new MagickImage(memoryStream);
+            
+            using var croppedImage = CropToDetails(capturedImage, cropOptions);
 
             var exifProfile = new ExifProfile();
-            exifProfile.SetValue(ExifTag.DateTimeOriginal, scrapedAt.ToString("yyyy:MM:dd HH:mm:ss"));
+            exifProfile.SetValue(ExifTag.DateTimeOriginal, scrapedAt.ToString("yyyy:MM:dd HH:mm:ss", CultureInfo.InvariantCulture));
             exifProfile.SetValue(ExifTag.OffsetTimeOriginal, "+00:00");
-            exifProfile.SetValue(ExifTag.ImageDescription, $"MissionDate={targetDtoDisplay}");
+            exifProfile.SetValue(ExifTag.ImageDescription, $"{missionTypeExif};{targetDtoDisplay}");
             
-            outputImage.SetProfile(exifProfile);
+            croppedImage.SetProfile(exifProfile);
             
-            string outputPath = Path.Join(outputFolder.FullName, $"{prefix}_{targetDtoDisplay}.png");
-            outputImage.Write(outputPath, MagickFormat.Png);
+            string outputPath = Path.Join(cropOptions.OutputDirectory.FullName, $"{missionTypeExif.ToLower()}_{targetDtoDisplay}.png");
+            croppedImage.Write(outputPath, MagickFormat.Png);
         }
         
         PipeController.ClearTimeOverride();
@@ -127,6 +126,12 @@ internal static class Scraper
             
             Console.Error.WriteLine("Could not parse date. Try again.");
         }
+    }
+
+    private static IMagickImage<IMQuantumType> CropToDetails(IMagickImage<IMQuantumType> screengrab, CropOptions cropOptions)
+    {
+        int bottomEdgeY = BorderWalker.FindBottomEdge(screengrab, cropOptions.WalkStartX,  cropOptions.WalkStartY, cropOptions.WalkBorderColor, cropOptions.WalkTolerance);
+        return Cropper.CropToRegion(screengrab, cropOptions.CropStartX, cropOptions.CropStartY, cropOptions.CropEndX, bottomEdgeY);
     }
 }
 

@@ -1,0 +1,9 @@
+﻿<Project>
+    <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+    <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+        <TestedProject>$(MSBuildProjectName.Replace('.Tests', ''))</TestedProject>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(TestedProject)' != ''">
+        <ProjectReference Include="$(MSBuildThisFileDirectory)..\$(TestedProject)\$(TestedProject).csproj" />
+    </ItemGroup>
+</Project>

@@ -2,10 +2,16 @@
   <Project Path="DRGSContracts.Domain/DRGSContracts.Domain.csproj" />
   <Project Path="DRGSContracts.Extractor/DRGSContracts.Extractor.csproj" />
   <Project Path="DRGSContracts.ExtractorUI/DRGSContracts.ExtractorUI.csproj" />
-  <Project Path="DRGSContracts.Terminal/DRGSContracts.Terminal.csproj" />
-  <Project Path="DRGSContracts.TimeHook/DRGSContracts.TimeHook.vcxproj" />
+  <Project Path="DRGSContracts.Imaging/DRGSContracts.Imaging.csproj" />
+  <Project Path="DRGSContracts.Terminal/DRGSContracts.Terminal.csproj">
+    <BuildDependency Project="DRGSContracts.TimeHook/DRGSContracts.TimeHook.vcxproj" />
+  </Project>
+  <Project Path="DRGSContracts.TimeHook/DRGSContracts.TimeHook.vcxproj">
+    <Platform Solution="*|Any CPU" Project="x64" />
+  </Project>
   <Folder Name="/Tests/">
-    <Project Path="Tests/Domain.Tests/Domain.Tests.csproj" />
-    <Project Path="Tests/Extractor.Tests/Extractor.Tests.csproj" />
+    <Project Path="Tests/DRGSContracts.Domain.Tests/DRGSContracts.Domain.Tests.csproj" />
+    <Project Path="Tests/DRGSContracts.Extractor.Tests/DRGSContracts.Extractor.Tests.csproj" />
+    <Project Path="Tests/DRGSContracts.Imaging.Tests/DRGSContracts.Imaging.Tests.csproj" />
   </Folder>
 </Solution>

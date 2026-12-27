@@ -2,21 +2,22 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+        <TargetFramework>net10.0-windows</TargetFramework>
         <RuntimeIdentifier>win-x64</RuntimeIdentifier>
         <RootNamespace>DRGSContracts.Terminal</RootNamespace>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <TimeHookDllPath>..\x64\$(Configuration)\TimeHook.dll</TimeHookDllPath>
+        <UseImageAliases>true</UseImageAliases>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="HPPH.System.Drawing" Version="1.0.0" />
-        <PackageReference Include="Magick.NET-Q8-x64" Version="14.16.0" />
-        <PackageReference Include="ScreenCapture.NET.DX11" Version="3.0.0" />
-        <PackageReference Include="Sharprompt" Version="3.1.2" />
-        <PackageReference Include="System.CommandLine" Version="3.0.0-rc.2.26504.105" />
+        <PackageReference Include="HPPH.System.Drawing" />
+        <PackageReference Include="Magick.NET-Q8-x64" />
+        <PackageReference Include="ScreenCapture.NET.DX11" />
+        <PackageReference Include="Sharprompt" />
+        <PackageReference Include="System.CommandLine" />
     </ItemGroup>
 
     <ItemGroup>
@@ -27,7 +28,8 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\DRGSContracts.Domain\DRGSContracts.Domain.csproj" />
+        <ProjectReference Include="..\DRGSContracts.Domain\DRGSContracts.Domain.csproj" />
+        <ProjectReference Include="..\DRGSContracts.Imaging\DRGSContracts.Imaging.csproj" />
     </ItemGroup>
 
     <Target Name="EnsureTimeHookDllExists">

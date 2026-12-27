@@ -4,7 +4,6 @@
         <TargetFramework>net10.0</TargetFramework>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <RootNamespace>DRGSContracts.Extractor</RootNamespace>
         <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
     </PropertyGroup>
     
@@ -13,12 +12,12 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Magick.NET-Q8-x64" Version="15.1.0" />
-      <PackageReference Include="MudBlazor" Version="9.12.0" />
-      <PackageReference Include="Tesseract" Version="5.2.0" />
+      <PackageReference Include="MudBlazor" />
+      <PackageReference Include="Tesseract" />
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="Components\Forms\" />
       <Folder Include="wwwroot\lib\" />
     </ItemGroup>
 
