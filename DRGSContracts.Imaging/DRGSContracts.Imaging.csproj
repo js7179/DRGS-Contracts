@@ -10,5 +10,9 @@
     <ItemGroup>
         <PackageReference Include="Magick.NET-Q8-x64" />
     </ItemGroup>
+    
+    <ItemGroup>
+      <ProjectReference Include="..\DRGSContracts.Domain\DRGSContracts.Domain.csproj" />
+    </ItemGroup>
 
 </Project>

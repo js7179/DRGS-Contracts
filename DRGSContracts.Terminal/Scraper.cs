@@ -54,13 +54,9 @@ internal static class Scraper
             using var capturedImage = new MagickImage(memoryStream);
             
             using var croppedImage = CropToDetails(capturedImage, cropOptions);
-
-            var exifProfile = new ExifProfile();
-            exifProfile.SetValue(ExifTag.DateTimeOriginal, scrapedAt.ToString("yyyy:MM:dd HH:mm:ss", CultureInfo.InvariantCulture));
-            exifProfile.SetValue(ExifTag.OffsetTimeOriginal, "+00:00");
-            exifProfile.SetValue(ExifTag.ImageDescription, $"{missionTypeExif};{targetDtoDisplay}");
             
-            croppedImage.SetProfile(exifProfile);
+            var contractExif = ContractExif.BuildProfile(new ContractImageMetadata(missionType, date, scrapedAt));
+            croppedImage.SetProfile(contractExif);
             
             string outputPath = Path.Join(cropOptions.OutputDirectory.FullName, $"{missionTypeExif.ToLower()}_{targetDtoDisplay}.png");
             croppedImage.Write(outputPath, MagickFormat.Png);
